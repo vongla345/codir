@@ -1,0 +1,21 @@
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+
+# outputs
+outputs/checkpoints/**/*.pt
+outputs/logs/**/*.log
+outputs/logs/**/*.png
+outputs/logs/**/*.csv
+outputs/predictions/
+
+# third-party (installed locally)
+CONCH/
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/

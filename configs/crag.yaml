@@ -1,0 +1,93 @@
+seed: 42
+dataset: crag
+label_ratio: 10
+hf:
+  token: ${hf_token}
+paths:
+  data_root: ./data/dataset/crag/dataset_10
+  checkpoint_dir: ./outputs/checkpoints/crag
+  log_dir: ./outputs/logs/crag
+patch:
+  size: 256
+  crop_retry: 1
+  min_fg_ratio: 0.0
+diffusion:
+  arch: mini_unet
+  T: 100
+  base_ch: 64
+  batch_size: 4
+  lr: 0.0001
+  weight_decay: 0.001
+  depth: 4
+segmentation:
+  backbone: uni
+  decoder: deeplabv3
+  aspp:
+    aspp_out: 256
+    rates:
+    - 6
+    - 12
+    - 18
+    low_level_out: 48
+  batch_size: 8
+  val_batch_size: 8
+  accum_steps: 1
+  grad_checkpointing: false
+  lr: 5.0e-05
+  weight_decay: 0.0001
+  lr_unfrozen: 5.0e-06
+  weight_decay_unfrozen: 0.0001
+  freeze_enc: true
+  max_repeat: 10
+  encoder_feature_mode: last
+  use_pyramid_feature: false
+  pyramid_layers:
+  - 6
+  - 12
+  - 18
+  - 24
+  low_level_layer: 6
+  high_level_layer: 24
+loss:
+  lambda_pseudo: 0.05
+  lambda_view: 0.1
+  lambda_bound: 0.5
+  lambda_cldice: 0.5
+  lambda_bce: 1.0
+  lambda_dice: 1.0
+  cldice_iters: 3
+  consistency_type: traditional
+  lambda_soft: 0.1
+  tau_max: 0.95
+  tau_min: 0.7
+  freematch_tau_init: 0.75
+  freematch_ema: 0.999
+  joint_teacher_diffusion_conf: true
+train:
+  epochs: 100
+  warmup_epochs: 10
+  patience: 10
+  noise_frac: 0.2
+  grad_clip: 1.0
+  num_workers: 0
+  is_warmup: true
+  use_diffusion: true
+  use_ema_teacher: true
+  ema_alpha: 0.9
+  pseudo_ablation: weak_weak
+  ablation_variant: full
+  pseudo_tracking:
+    enabled: false
+  val_mask_export: null
+text:
+  use_text_encoder: false
+  prompt_template: a histopathology image of {class_name}
+  class_names:
+  - gland
+  - background
+  - lumen
+infer:
+  patch_size: 256
+  stride: 128
+  save_masks: false
+  output_dir: ./outputs/predictions/crag

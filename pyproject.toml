@@ -1,0 +1,25 @@
+[project]
+name = "diffusion-refined-segmentation"
+version = "0.1.0"
+description = "UNI-DeepLabv3 + EMA teacher + selective diffusion refinement for semi-supervised histopathology segmentation"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "albumentations>=2.0.8",
+    "einops>=0.8.2",
+    "huggingface-hub>=0.36.2",
+    "matplotlib>=3.10.9",
+    "numpy<2",
+    "opencv-python>=4.11.0.86",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.3",
+    "scikit-image>=0.26.0",
+    "scipy>=1.17.1",
+    "timm>=1.0.27",
+    "tokenizers>=0.15.2",
+    "tqdm>=4.67.3",
+    "transformers==4.36.2",
+]
+
+[tool.uv]
+managed = true
